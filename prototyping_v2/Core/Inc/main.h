@@ -31,7 +31,7 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+// PA0 is the PWM output pin
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
