@@ -3,60 +3,11 @@
 Main software functions & loop for the 2026 Core Board. This board handles any micsellaneous tasks not handled by other boards, such as gimbal control, LED displays, and fan control. This board also currently supports needed actuation for the autonomy head.
 
 ## Architecture
-%%{init: {'flowchart': {'curve': 'stepBefore', 'padding': 24, 'nodeSpacing': 30, 'rankSpacing': 40}}}%%
-flowchart LR
-    subgraph LeftExt[" "]
-        direction TB
-        VIN["<br/>&nbsp;Voltage In&nbsp;<br/>&nbsp;"]
-        TEMP["<br/>&nbsp;&nbsp;&nbsp;Temp&nbsp;&nbsp;&nbsp;<br/>Sensor<br/>&nbsp;"]
-    end
-    subgraph CenterCol[" "]
-        direction TB
-        subgraph TopExt[" "]
-            direction LR
-            FANS["<br/>&nbsp;&nbsp;&nbsp;&nbsp;Fans&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;"]
-            LIGHTING["<br/>&nbsp;&nbsp;Lighting&nbsp;&nbsp;<br/>&nbsp;"]
-        end
+**System Architecture**
+<img src="core_architecture.png">
 
-        subgraph Enclosure[" "]
-            direction TB
-            MCU["<br/><br/>&nbsp;&nbsp;&nbsp;Microcontroller&nbsp;&nbsp;&nbsp;<br/><br/>&nbsp;"]
-            TEST_BTN["<br/>&nbsp;Test Buttons&nbsp;<br/>&nbsp;"]
-        end
-    end
-
-    subgraph RightExt[" "]
-        direction TB
-        DISPLAY["<br/>&nbsp;&nbsp;&nbsp;State&nbsp;&nbsp;&nbsp;<br/>Display<br/>&nbsp;"]
-        GIMBAL["<br/>&nbsp;&nbsp;Gimbal&nbsp;&nbsp;<br/>Motors<br/>&nbsp;"]
-    end
-
-    VIN --> MCU
-
-    TEMP --> MCU
-    TEST_BTN --> MCU
-
-    MCU --> FANS
-    MCU --> LIGHTING
-    MCU --> DISPLAY
-    MCU --> GIMBAL
-
-    classDef largeBox fill:#ffffff,stroke:#333333,stroke-width:1.5px,font-size:18px,color:#111111
-    classDef medBox fill:#ffffff,stroke:#333333,stroke-width:1.5px,font-size:16px,color:#111111
-
-    class MCU largeBox
-    class VIN,TEMP,FANS,LIGHTING,TEST_BTN,DISPLAY,GIMBAL medBox
-
-    style Enclosure fill:#ffffff,stroke:#222222,stroke-width:3px
-    style LeftExt fill:transparent,stroke:none
-    style CenterCol fill:transparent,stroke:none
-    style TopExt fill:transparent,stroke:none
-    style RightExt fill:transparent,stroke:none
-
-    linkStyle 0 stroke:#c0392b,stroke-width:2px
-    linkStyle 1,2 stroke:#2980b9,stroke-width:2px
-    linkStyle 3,4,5,6 stroke:#27ae60,stroke-width:2px
-
+**Core Board**
+<img src="coreboard_flowchart.png"/>
 
 ## Software Requirements
 - Core board software shall support sending temperature sensor telemetry to basestation through RoveComm every second.
