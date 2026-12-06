@@ -4,9 +4,11 @@ Main software functions & loop for the 2026 Core Board. This board handles any m
 
 ## Architecture
 **System Architecture**
+<br>
 <img src="core_architecture.png">
 
 **Core Board**
+<br>
 <img src="coreboard_flowchart.png"/>
 
 ## Software Requirements
@@ -52,14 +54,22 @@ Main software functions & loop for the 2026 Core Board. This board handles any m
 
 ## Points of Contact
 Lucas Boeyink - Core Electrical Embedded Member
+<br>
 Matthew Reed - Core Electrical Embedded Member
+<br>
 Braden Compton - Core Electrical Hardware Member
+<br>
 Saadiya Topiwala - Core Electrical Hardware Member
+<br>
 Aryan Tokachichu - Core Electrical Hardware Member
+<br>
 Blaydn Buckwalter – Core Electrical Lead
 
 ## Stakeholders
 William Grove – Electrical Architect
+<br>
 Blaydn Buckwalter – Core Electrical Lead
+<br>
 Jack Clark – Core Mechanical Lead
+<br>
 Marshall Reinkemeyer – Basestation Lead & telemetry stakeholder 
